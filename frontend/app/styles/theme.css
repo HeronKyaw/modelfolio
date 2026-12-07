@@ -1,0 +1,96 @@
+/* Modelfolio Design Tokens — Obsidian Studio (Dark) & Alabaster Paper (Light) */
+
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces & Borders */
+  --bg-canvas: #0b0b0f;
+  --bg-surface: #121218;
+  --bg-elevated: #1a1a23;
+  --bg-hover: #21212d;
+  --border-subtle: #23232f;
+  --border-strong: #323244;
+
+  /* Typography */
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1b5;
+  --text-muted: #6e6e85;
+
+  /* Brand Accent (overridden dynamically by user accent preference) */
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+
+  /* Semantic Status */
+  --status-ok: #10b981;
+  --status-warn: #f59e0b;
+  --status-error: #f43f5e;
+  --status-info: #38bdf8;
+  --star-gold: #f59e0b;
+
+  /* Pill opacity mixing parameters */
+  --tag-tint-opacity: 16%;
+  --tag-border-opacity: 36%;
+
+  /* Code Syntax Highlighting */
+  --syn-keyword: #c084fc;
+  --syn-string: #34d399;
+  --syn-key: #38bdf8;
+  --syn-flag: #fbbf24;
+  --syn-var: #fb7185;
+  --syn-number: #f59e0b;
+}
+
+[data-theme="light"],
+.light {
+  color-scheme: light;
+
+  /* Surfaces & Borders */
+  --bg-canvas: #fafafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f2f2f7;
+  --bg-hover: #e9e9f2;
+  --border-subtle: #e5e5ee;
+  --border-strong: #d0d0df;
+
+  /* Typography */
+  --text-primary: #111118;
+  --text-secondary: #525266;
+  --text-muted: #7e7e96;
+
+  /* Brand Accent (overridden dynamically by user accent preference) */
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+
+  /* Semantic Status */
+  --status-ok: #059669;
+  --status-warn: #d97706;
+  --status-error: #e11d48;
+  --status-info: #0284c7;
+  --star-gold: #d97706;
+
+  /* Pill opacity mixing parameters */
+  --tag-tint-opacity: 11%;
+  --tag-border-opacity: 32%;
+
+  /* Code Syntax Highlighting */
+  --syn-keyword: #7c3aed;
+  --syn-string: #059669;
+  --syn-key: #0284c7;
+  --syn-flag: #b45309;
+  --syn-var: #e11d48;
+  --syn-number: #d97706;
+}
+
+.tag-pill {
+  --pill-color: var(--accent-primary);
+  background-color: color-mix(in srgb, var(--pill-color) var(--tag-tint-opacity), transparent);
+  border: 1px solid color-mix(in srgb, var(--pill-color) var(--tag-border-opacity), transparent);
+  color: var(--pill-color);
+}
+
+[data-theme="light"] .tag-pill,
+.light .tag-pill {
+  color: color-mix(in srgb, var(--pill-color) 76%, #111118);
+}
