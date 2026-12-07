@@ -138,7 +138,7 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
   lastBgFetch: null,
   nextBgFetch: 0,
   platformOs: "windows",
-  appVersion: "0.2.0",
+  appVersion: "0.1.0",
   paths: null,
   manualNotice: null,
 

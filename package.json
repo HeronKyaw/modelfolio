@@ -1,6 +1,6 @@
 {
   "name": "modelfolio",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT OR Apache-2.0",
   "description": "Local-only catalog for AI gateways and models, with tags, changelog and OS-keyring secrets.",
