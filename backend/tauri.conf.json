@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Modelfolio",
+  "version": "0.2.0",
+  "identifier": "com.modelfolio.app",
+  "build": {
+    "beforeDevCommand": "npm --prefix frontend run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --prefix frontend run build",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Modelfolio",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 820,
+        "minHeight": 540,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "../installer/icons/32x32.png",
+      "../installer/icons/128x128.png",
+      "../installer/icons/128x128@2x.png",
+      "../installer/icons/icon.ico",
+      "../installer/icons/icon.png"
+    ]
+  }
+}
