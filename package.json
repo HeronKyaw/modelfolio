@@ -1,0 +1,20 @@
+{
+  "name": "modelfolio",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "description": "Local-only catalog for AI gateways and models, with tags, changelog and OS-keyring secrets.",
+  "scripts": {
+    "dev": "cd backend && npx tauri dev",
+    "build": "cd backend && npx tauri build",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:test": "npm --prefix frontend test",
+    "backend:check": "cargo check --manifest-path backend/Cargo.toml",
+    "backend:clippy": "cargo clippy --manifest-path backend/Cargo.toml -- -D warnings",
+    "backend:test": "cargo test --manifest-path backend/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}
