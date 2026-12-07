@@ -1,19 +1,24 @@
 # Modelfolio
 
-A local-only catalog for AI gateways and models. Built with **Tauri v2**, **Rust**, and **React 19 + Tailwind CSS v4** — zero cloud, zero telemetry, OS-keyring secrets.
+A local-only catalog and command center for AI gateways and models. Built with **Tauri v2**, **Rust**, and **React 19 + Tailwind CSS v4** — zero cloud, zero telemetry, OS-keyring secrets.
 
 - **Windows** (Credential Manager), **macOS** (Keychain), and **Linux** (Secret Service) are supported.
-- API keys live only in the OS key store — never on disk, never in `config.json`, SQLite, or IPC payloads.
+- API keys live exclusively in the OS key store — never on disk, never in `config.json`, SQLite, backups, snippets, or IPC payloads.
 
 ## Features
 
+- **Overview Dashboard** — Default home screen with catalog KPIs, recent sync updates, per-gateway health cards, and pinned favorites.
 - **Gateways** — OpenAI-compatible (`/v1/models`: OpenRouter, Groq, Together, LiteLLM, Fireworks, self-hosted proxies) and Ollama (`/api/tags`).
-- **OS Keyring Secrets** — entered once, stored in the OS secure store. `config.json` contains only a `secret_id` reference, never the key.
-- **Tags as Groups** — tag gateways and models; filter from the sidebar or search bar. Favorites and Hidden are built-in protected tags.
-- **Changelog Inbox** — every fetch diffs against the SQLite cache (**added** / **removed** / **returned**) with unread indicators and one-click jump.
-- **Background Sync & Toasts** — scheduled background refreshes emit OS notifications when changes are found (manual refreshes never fire OS notifications; initial gateway imports are silent).
-- **Command Palette (`Ctrl+K` / `⌘K`)** — fuzzy-search models, gateways, tags, and actions.
-- **Compare & Export** — find models available across multiple gateways or unique to one gateway, and export selected or filtered views to JSON/CSV.
+- **OS Keyring Secrets** — Entered once, stored in the OS secure store. `config.json` contains only a `secret_id` reference, never the key.
+- **Updates Feed & Watchlist Alerts** — Grouped timeline of **added** / **removed** / **returned** models with a sticky 7-day pulse & active gateways rail, per-batch read acknowledgement, pagination, and custom glob/keyword watch rules (`claude*`, `*:free`, `deepseek`) with priority OS notifications.
+- **Gateway Matrix** — Side-by-side comparison grid showing which models are shared across multiple gateways or exclusive to one, with inline pricing and spec hints.
+- **Rich Model Metadata** — Parses provider-reported context windows, input/output pricing (USD per 1M tokens), published dates, and Ollama parameter size, quantization, and disk size.
+- **Per-Model Notes, Aliases & Tags** — Add private local aliases, notes, favorites, and custom tags to any model (all searchable from the catalog and `Ctrl+K`).
+- **Quick Model Ping** — Test any model with a 1-token chat probe directly from the detail drawer to verify live reachability and latency (`ms`).
+- **Syntax-Highlighted Code Snippets** — Copy ready-to-run `cURL`, `Python`, and `TypeScript` snippets pre-filled with the gateway base URL and model ID (using `$API_KEY` placeholders).
+- **System Tray & Background Sync** — Scheduled background refreshes with optional OS notifications and opt-in minimize-to-tray on close.
+- **Portable Config Backup & Catalog Export** — Export/import gateways, settings, tags, watch rules, and model notes as a portable JSON bundle (explicitly excluding API keys), or export filtered models to JSON/CSV.
+- **Command Palette (`Ctrl+K` / `⌘K`)** — Fuzzy-search models, aliases, gateways, tags, and workspace actions.
 
 ## Security Model
 
@@ -25,7 +30,7 @@ A local-only catalog for AI gateways and models. Built with **Tauri v2**, **Rust
 
 ## Search Operators
 
-`llama 70b`, `tag:coding`, `gateway:openrouter`, `is:new`, `is:favorite`, `is:removed`, `is:hidden`.
+`llama 70b`, `tag:coding`, `gateway:openrouter`, `is:new`, `is:favorite`, `is:removed`, `is:hidden` (plus full-text search across model IDs, aliases, notes, and owners).
 
 ## Shortcuts
 
@@ -33,7 +38,7 @@ A local-only catalog for AI gateways and models. Built with **Tauri v2**, **Rust
 | --- | --- | --- |
 | `Ctrl+K` | `⌘K` | Open Command Palette |
 | `/` | `/` | Focus catalog filter |
-| `Ctrl+R` | `⌘R` | Refresh selected gateway (or all) |
+| `Ctrl+R` | `⌘R` | Sync selected gateway (or all) |
 | `Ctrl+N` | `⌘N` | Add gateway |
 | `Ctrl+B` | `⌘B` | Toggle sidebar |
 | `Ctrl+,` | `⌘,` | Open Settings |
@@ -50,6 +55,9 @@ npm --prefix frontend install
 # Launch desktop app in dev mode
 npm run dev
 
+# Build desktop installers (.exe / .msi / .dmg / .AppImage)
+npm run build
+
 # Run tests and verify builds
 npm run backend:test
 npm run backend:clippy
@@ -62,7 +70,7 @@ npm run frontend:build
 ```text
 model-gate/
 ├── frontend/             # React 19 + TypeScript + Tailwind CSS v4 UI
-├── backend/              # Tauri v2 + Rust core (store, providers, diff, net, commands)
+├── backend/              # Tauri v2 + Rust core (store, providers, diff, watch, net, platform, commands)
 ├── installer/icons/      # App icons for desktop bundling
 └── .github/workflows/    # CI & release pipeline
 ```
